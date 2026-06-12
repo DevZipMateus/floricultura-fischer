@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floricultura Fischer</title>
+    <meta name="description" content="Floricultura Fischer em Santa Maria/RS — flores, arranjos, plantas e cestas personalizadas desde 1997. Tradição, qualidade e carinho em cada entrega. Ligue: (55) 99934-6465.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Floricultura Fischer">
+    <link rel="canonical" href="https://www.floriculturafischer.com.br/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Floricultura Fischer">
+    <meta property="og:description" content="Floricultura Fischer em Santa Maria/RS — flores, arranjos, plantas e cestas personalizadas desde 1997. Tradição, qualidade e carinho em cada entrega.">
+    <meta property="og:image" content="https://www.floriculturafischer.com.br/1780965564911_logo_floricultura_fischer-removebg-preview.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.floriculturafischer.com.br/">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Floricultura Fischer">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="1780965564911_logo_floricultura_fischer-removebg-preview.png">
+    <link rel="apple-touch-icon" href="1780965564911_logo_floricultura_fischer-removebg-preview.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #2B5E2E;
+            --verde-medio: #3A7A3D;
+            --verde-claro: #E6F0E7;
+            --bege: #F5EFE5;
+            --bege-escuro: #EDE3D6;
+            --branco: #FFFFFF;
+            --texto: #1A2B1B;
+            --texto-medio: #3D4F3E;
+            --texto-leve: #6B7D6C;
+            --destaque: #8B7355;
+            --header: 76px;
+            --raio: 14px;
+            --sombra: 0 4px 24px rgba(43,94,46,.11);
+            --sombra-lg: 0 8px 40px rgba(43,94,46,.17);
+            --trans: .3s ease;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Lato',sans-serif; color:var(--texto); background:var(--branco); line-height:1.7; overflow-x:hidden; }
+        img { max-width:100%; height:auto; display:block; }
+        a { text-decoration:none; color:inherit; transition:var(--trans); }
+        ul { list-style:none; }
+        h1,h2,h3,h4 { font-family:'Playfair Display',serif; line-height:1.3; }
+
+        .container { max-width:1180px; margin:0 auto; padding:0 24px; }
+
+        .tag {
+            display:inline-block;
+            background:var(--verde-claro);
+            color:var(--verde);
+            font-size:.75rem;
+            font-weight:700;
+            letter-spacing:.1em;
+            text-transform:uppercase;
+            padding:5px 16px;
+            border-radius:50px;
+            margin-bottom:14px;
+        }
+        .titulo { font-size:clamp(1.7rem,3.5vw,2.6rem); color:var(--verde); margin-bottom:14px; }
+        .subtitulo { font-size:1.05rem; color:var(--texto-medio); max-width:540px; line-height:1.75; }
+        .divisor { width:52px; height:3px; background:linear-gradient(to right,var(--verde),var(--verde-medio)); border-radius:2px; margin:14px 0 22px; }
+
+        /* Botões */
+        .btn {
+            display:inline-flex; align-items:center; gap:8px;
+            padding:13px 30px; border-radius:50px;
+            font-family:'Lato',sans-serif; font-size:.92rem; font-weight:700;
+            cursor:pointer; transition:var(--trans); border:2px solid transparent;
+        }
+        .btn-primario { background:var(--verde); color:var(--branco); border-color:var(--verde); }
+        .btn-primario:hover { background:var(--verde-medio); border-color:var(--verde-medio); transform:translateY(-2px); box-shadow:0 6px 20px rgba(43,94,46,.3); }
+        .btn-contorno { background:transparent; color:var(--branco); border-color:rgba(255,255,255,.65); }
+        .btn-contorno:hover { background:var(--branco); color:var(--verde); border-color:var(--branco); }
+
+        /* Animação de entrada */
+        .fade-up { opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease; }
+        .fade-up.visivel { opacity:1; transform:translateY(0); }
+
+        /* ====== HEADER ====== */
+        header {
+            position:fixed; top:0; left:0; right:0; z-index:1000;
+            height:var(--header);
+            background:rgba(255,255,255,.97);
+            backdrop-filter:blur(14px);
+            box-shadow:0 2px 18px rgba(43,94,46,.08);
+            transition:var(--trans);
+        }
+        header .container { height:100%; display:flex; align-items:center; justify-content:space-between; }
+
+        .logo-wrap { display:flex; align-items:center; gap:11px; }
+        .logo-wrap img { height:62px; width:auto; object-fit:contain; }
+        .logo-texto strong { display:block; font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--verde); line-height:1.2; }
+        .logo-texto span { font-size:.68rem; color:var(--destaque); letter-spacing:.1em; text-transform:uppercase; }
+
+        nav ul { display:flex; align-items:center; gap:4px; }
+        nav ul li a { display:block; padding:8px 13px; font-size:.87rem; font-weight:700; color:var(--texto-medio); border-radius:8px; }
+        nav ul li a:hover { color:var(--verde); background:var(--verde-claro); }
+        .nav-cta a { background:var(--verde) !important; color:var(--branco) !important; padding:9px 20px !important; border-radius:50px !important; }
+        .nav-cta a:hover { background:var(--verde-medio) !important; box-shadow:0 4px 14px rgba(43,94,46,.3); transform:translateY(-1px); }
+
+        .toggle-menu { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:none; }
+        .toggle-menu span { display:block; width:25px; height:2.5px; background:var(--verde); border-radius:2px; transition:var(--trans); }
+
+        /* ====== HERO ====== */
+        #inicio {
+            min-height:100vh;
+            padding-top:var(--header);
+            background: url('https://images.unsplash.com/photo-1639696194673-67b86204b885?w=1920&auto=format&fit=crop&q=80') center/cover no-repeat;
+            position:relative; display:flex; align-items:center; overflow:hidden;
+        }
+        #inicio::before {
+            content:'';
+            position:absolute; inset:0;
+            background: linear-gradient(140deg, rgba(30,64,32,.72) 0%, rgba(43,94,46,.60) 55%, rgba(58,122,61,.45) 100%);
+        }
+        .hero-padrao { display:none; }
+        .hero-circulo {
+            position:absolute; right:-120px; top:50%; transform:translateY(-50%);
+            width:560px; height:560px; border-radius:50%;
+            background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07);
+        }
+        .hero-circulo::before {
+            content:''; position:absolute; inset:60px; border-radius:50%;
+            background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06);
+        }
+
+        .hero-conteudo { position:relative; z-index:2; padding:80px 0; }
+
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22);
+            color:rgba(255,255,255,.9); font-size:.78rem; font-weight:700;
+            letter-spacing:.08em; padding:7px 18px; border-radius:50px; margin-bottom:26px;
+        }
+
+        #inicio h1 { font-size:clamp(2.6rem,6vw,4.8rem); color:var(--branco); margin-bottom:18px; font-weight:700; text-shadow:0 2px 12px rgba(0,0,0,.35); }
+        #inicio h2 {
+            font-size:clamp(1rem,2.2vw,1.3rem); color:rgba(255,255,255,.95);
+            font-family:'Lato',sans-serif; font-weight:600;
+            margin-bottom:38px; max-width:540px; line-height:1.65;
+            text-shadow:0 1px 8px rgba(0,0,0,.3);
+        }
+
+        .hero-acoes { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px; }
+
+        .hero-stats {
+            display:grid; grid-template-columns:repeat(3,auto); gap:36px;
+            padding-top:36px; border-top:1px solid rgba(255,255,255,.14);
+        }
+        .hero-stat strong { display:block; font-family:'Playfair Display',serif; font-size:1.9rem; color:var(--branco); line-height:1; margin-bottom:3px; }
+        .hero-stat span { font-size:.76rem; color:rgba(255,255,255,.68); text-transform:uppercase; letter-spacing:.08em; }
+
+        /* ====== SOBRE ====== */
+        #sobre { padding:96px 0; background:var(--bege); }
+        .sobre-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+
+        .sobre-imagem-wrap { position:relative; }
+        .sobre-imagem-card {
+            border-radius:22px; overflow:hidden; box-shadow:var(--sombra-lg);
+            background:url('https://images.unsplash.com/photo-1718568698631-c8e53cc1b18b?w=900&auto=format&fit=crop&q=80') center/cover no-repeat;
+            padding:44px; display:flex;
+            align-items:center; justify-content:center; min-height:400px;
+            position:relative;
+        }
+        .sobre-imagem-card::before {
+            content:''; position:absolute; inset:0;
+            background:rgba(43,94,46,.42);
+            border-radius:22px;
+        }
+        .sobre-imagem-card img { max-height:240px; object-fit:contain; filter:drop-shadow(0 8px 22px rgba(0,0,0,.35)); position:relative; z-index:1; }
+
+        .sobre-badge {
+            position:absolute; bottom:-22px; right:-22px;
+            background:var(--verde); color:var(--branco);
+            padding:18px 24px; border-radius:16px; box-shadow:var(--sombra);
+            text-align:center;
+        }
+        .sobre-badge strong { display:block; font-family:'Playfair Display',serif; font-size:2rem; line-height:1; }
+        .sobre-badge span { font-size:.72rem; text-transform:uppercase; letter-spacing:.09em; opacity:.85; }
+
+        .sobre-valores { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:28px 0 32px; }
+        .valor-card {
+            background:var(--branco); border-radius:var(--raio); padding:18px;
+            border-left:3px solid var(--verde); box-shadow:0 2px 12px rgba(43,94,46,.06);
+        }
+        .valor-card h3 { font-family:'Lato',sans-serif; font-size:.95rem; font-weight:700; color:var(--verde); margin-bottom:3px; }
+        .valor-card p { font-size:.92rem; color:var(--texto-leve); line-height:1.6; }
+
+        /* ====== PRODUTOS ====== */
+        #produtos { padding:96px 0; background:var(--branco); }
+        .produtos-cabecalho { text-align:center; margin-bottom:52px; }
+        .produtos-cabecalho .divisor { margin:14px auto 20px; }
+        .produtos-cabecalho .subtitulo { margin:0 auto; }
+
+        .produtos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+
+        .produto-card {
+            background:var(--bege); border-radius:18px; padding:32px 24px;
+            text-align:center; transition:var(--trans);
+            border:1px solid transparent; position:relative; overflow:hidden;
+        }
+        .produto-card::after {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background:linear-gradient(to right,var(--verde),var(--verde-medio));
+            opacity:0; transition:var(--trans);
+        }
+        .produto-card:hover { transform:translateY(-6px); box-shadow:var(--sombra-lg); border-color:var(--verde-claro); }
+        .produto-card:hover::after { opacity:1; }
+        .produto-icone {
+            width:56px; height:56px;
+            background:var(--verde-claro);
+            border-radius:14px;
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 18px;
+            color:var(--verde);
+            transition:var(--trans);
+        }
+        .produto-card:hover .produto-icone { background:var(--verde); color:var(--branco); }
+        .produto-icone .material-symbols-outlined { font-size:26px; }
+        .produto-card h3 { font-size:1.05rem; color:var(--verde); margin-bottom:8px; }
+        .produto-card p { font-size:.95rem; color:var(--texto-leve); line-height:1.65; }
+
+        /* ====== DEPOIMENTOS ====== */
+        #depoimentos {
+            padding:96px 0;
+            background:linear-gradient(160deg, #1E4020 0%, #2B5E2E 100%);
+            position:relative; overflow:hidden;
+        }
+        .dep-cabecalho { text-align:center; margin-bottom:52px; }
+        .dep-cabecalho .tag { background:rgba(255,255,255,.13); color:rgba(255,255,255,.9); }
+        .dep-cabecalho .titulo { color:var(--branco); }
+        .dep-cabecalho .divisor { background:linear-gradient(to right,rgba(255,255,255,.45),rgba(255,255,255,.15)); margin:14px auto 0; }
+
+        .dep-carousel-outer { position:relative; }
+        .dep-carousel { overflow:hidden; }
+        .dep-track {
+            display:flex; gap:20px;
+            will-change:transform;
+            transition:transform .75s cubic-bezier(.25,.46,.45,.94);
+        }
+        .dep-text-card {
+            flex:0 0 calc(33.333% - 14px);
+            background:rgba(255,255,255,.09);
+            border:1px solid rgba(255,255,255,.16);
+            border-radius:16px;
+            padding:26px 22px;
+            display:flex; flex-direction:column; gap:14px;
+        }
+        .dep-header { display:flex; align-items:center; gap:12px; }
+        .dep-avatar {
+            width:44px; height:44px; border-radius:50%;
+            background:rgba(255,255,255,.18);
+            color:var(--branco);
+            display:flex; align-items:center; justify-content:center;
+            font-family:'Playfair Display',serif;
+            font-size:1.15rem; font-weight:700; flex-shrink:0;
+        }
+        .dep-info strong { display:block; color:var(--branco); font-size:.97rem; font-weight:700; }
+        .dep-estrelas { color:#FFD55E; font-size:.95rem; letter-spacing:1px; margin-top:2px; }
+        .dep-text-card p { color:rgba(255,255,255,.8); font-size:.97rem; line-height:1.75; flex:1; font-style:italic; }
+        .dep-text-card p::before { content:'\201C'; }
+        .dep-text-card p::after { content:'\201D'; }
+        .dep-fonte { font-size:.78rem; color:rgba(255,255,255,.35); text-transform:uppercase; letter-spacing:.1em; }
+        .dep-carousel-outer { position:relative; }
+        .dep-arrow {
+            position:absolute; top:50%; transform:translateY(-50%);
+            width:42px; height:42px; border-radius:50%;
+            background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25);
+            color:var(--branco); cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            transition:var(--trans); z-index:5; flex-shrink:0;
+        }
+        .dep-arrow:hover { background:rgba(255,255,255,.28); transform:translateY(-50%) scale(1.08); }
+        .dep-arrow svg { width:20px; height:20px; }
+        .dep-arrow-prev { left:-20px; }
+        .dep-arrow-next { right:-20px; }
+        .dep-dots {
+            display:flex; justify-content:center; gap:8px; margin-top:34px;
+        }
+        .dep-dot {
+            width:8px; height:8px; border-radius:50%;
+            background:rgba(255,255,255,.28); border:none; cursor:pointer;
+            padding:0; transition:var(--trans);
+        }
+        .dep-dot.ativo { background:var(--branco); width:26px; border-radius:4px; }
+        @media(max-width:1280px){
+            .dep-arrow-prev { left:0; }
+            .dep-arrow-next { right:0; }
+        }
+        @media(max-width:768px){ .dep-text-card { flex:0 0 calc(50% - 10px); } }
+        @media(max-width:480px){ .dep-text-card { flex:0 0 100%; } }
+
+        /* ====== CONTATO ====== */
+        #contato { padding:96px 0; background:var(--bege); }
+        .contato-cabecalho { text-align:center; margin-bottom:52px; }
+        .contato-cabecalho .divisor { margin:14px auto 0; }
+
+        .contato-grid { display:grid; grid-template-columns:1fr 1.25fr; gap:56px; align-items:start; }
+
+        .contato-info h3 { font-size:1.45rem; color:var(--verde); margin-bottom:26px; }
+        .contato-itens { display:flex; flex-direction:column; gap:18px; margin-bottom:32px; }
+
+        .contato-item { display:flex; gap:14px; align-items:flex-start; }
+        .contato-icone {
+            width:42px; height:42px; background:var(--verde-claro); border-radius:11px;
+            display:flex; align-items:center; justify-content:center; flex-shrink:0;
+            color:var(--verde);
+        }
+        .contato-icone .material-symbols-outlined { font-size:20px; }
+        .contato-texto strong { display:block; font-size:.88rem; font-weight:700; color:var(--verde); text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
+        .contato-texto span, .contato-texto a { font-size:1rem; color:var(--texto-medio); }
+        .contato-texto a:hover { color:var(--verde); }
+
+        .redes-sociais { display:flex; gap:11px; margin-top:22px; }
+        .rede-link {
+            width:42px; height:42px; background:var(--verde); color:var(--branco);
+            border-radius:11px; display:flex; align-items:center; justify-content:center;
+            font-size:1rem; transition:var(--trans);
+        }
+        .rede-link:hover { background:var(--verde-medio); transform:translateY(-3px); box-shadow:0 6px 16px rgba(43,94,46,.3); }
+
+        .mapa-container { border-radius:20px; overflow:hidden; box-shadow:var(--sombra-lg); height:400px; }
+        .mapa-container iframe { width:100%; height:100%; border:none; }
+
+        /* ====== RODAPÉ ====== */
+        footer { background:var(--texto); color:var(--branco); padding:56px 0 26px; }
+        .rodape-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:52px; margin-bottom:44px; }
+
+        .rodape-marca img { height:68px; margin-bottom:14px; }
+        .rodape-marca p { font-size:.92rem; color:rgba(255,255,255,.55); line-height:1.75; max-width:270px; margin-bottom:6px; }
+
+        .rodape-social { display:flex; gap:9px; margin-top:18px; }
+        .rodape-social a {
+            width:36px; height:36px; background:rgba(255,255,255,.1); border-radius:9px;
+            display:flex; align-items:center; justify-content:center;
+            color:rgba(255,255,255,.75); font-size:.95rem; transition:var(--trans);
+        }
+        .rodape-social a:hover { background:var(--verde-medio); color:var(--branco); transform:translateY(-2px); }
+
+        .rodape-col h4 { font-family:'Playfair Display',serif; font-size:.95rem; color:var(--branco); margin-bottom:18px; }
+        .rodape-col ul li { margin-bottom:9px; }
+        .rodape-col ul li a { font-size:.92rem; color:rgba(255,255,255,.5); }
+        .rodape-col ul li a:hover { color:var(--branco); padding-left:4px; }
+        .rodape-col p { font-size:.92rem; color:rgba(255,255,255,.5); line-height:1.85; }
+        .rodape-col a { color:rgba(255,255,255,.5); }
+        .rodape-col a:hover { color:var(--branco); }
+
+        .rodape-base {
+            border-top:1px solid rgba(255,255,255,.09); padding-top:24px;
+            display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+        }
+        .rodape-base p { font-size:.78rem; color:rgba(255,255,255,.35); }
+
+        /* Badge MonteSite */
+        #montesite-footer-badge {
+            width:100%;
+            display:block;
+        }
+
+        /* ====== WHATSAPP FLUTUANTE ====== */
+        .wpp-float {
+            position:fixed; bottom:26px; right:26px; z-index:999;
+            width:54px; height:54px; background:#25D366; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 4px 16px rgba(37,211,102,.4);
+            transition:transform .2s ease, box-shadow .2s ease;
+        }
+        .wpp-float:hover { transform:scale(1.08); box-shadow:0 6px 22px rgba(37,211,102,.5); }
+        .wpp-float svg { width:28px; height:28px; }
+
+        /* ====== RESPONSIVO ====== */
+        @media(max-width:1024px){
+            .sobre-grid { grid-template-columns:1fr; gap:48px; }
+            .sobre-imagem-wrap { max-width:460px; margin:0 auto; }
+            .produtos-grid { grid-template-columns:repeat(2,1fr); }
+            .contato-grid { grid-template-columns:1fr; }
+            .rodape-grid { grid-template-columns:1fr 1fr; }
+        }
+        @media(max-width:768px){
+            :root { --header:66px; }
+            nav {
+                position:fixed; top:var(--header); left:0; right:0;
+                background:var(--branco); padding:20px;
+                box-shadow:0 8px 28px rgba(0,0,0,.1);
+                transform:translateY(-110%); opacity:0; pointer-events:none; transition:var(--trans);
+            }
+            nav.aberto { transform:translateY(0); opacity:1; pointer-events:all; }
+            nav ul { flex-direction:column; gap:2px; }
+            nav ul li a { padding:11px 14px; font-size:.95rem; }
+            .toggle-menu { display:flex; }
+            .hero-stats { grid-template-columns:1fr 1fr 1fr; gap:18px; }
+            .hero-stat strong { font-size:1.5rem; }
+            .produtos-grid { grid-template-columns:1fr; }
+            .dep-grid { grid-template-columns:repeat(2,1fr); }
+            .dep-extra { grid-template-columns:repeat(2,1fr); }
+            .sobre-valores { grid-template-columns:1fr; }
+            .rodape-grid { grid-template-columns:1fr; gap:32px; }
+            .rodape-base { flex-direction:column; text-align:center; }
+        }
+        @media(max-width:480px){
+            .hero-acoes { flex-direction:column; }
+            .hero-stats { grid-template-columns:1fr; gap:14px; }
+            .dep-grid { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container">
+            <a href="#inicio" class="logo-wrap" aria-label="Floricultura Fischer — página inicial">
+                <img src="1780965564911_logo_floricultura_fischer-removebg-preview.png" alt="Logo Floricultura Fischer">
+                <div class="logo-texto">
+                    <strong>Floricultura Fischer</strong>
+                    <span>Desde 1997</span>
+                </div>
+            </a>
+
+            <button class="toggle-menu" id="toggleMenu" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav id="navPrincipal">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="vitrine.html">Vitrine</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li class="nav-cta"><a href="https://wa.me/5555999346465">Fale conosco</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio">
+        <div class="hero-padrao"></div>
+        <div class="hero-circulo"></div>
+        <div class="container">
+            <div class="hero-conteudo">
+                <div class="hero-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>
+                    Desde 1997 em Santa Maria/RS
+                </div>
+                <h1>Floricultura Fischer</h1>
+                <h2>Conectamos pessoas e eternizamos sentimentos através da beleza das flores. Quase três décadas de tradição, qualidade e carinho em cada arranjo entregue em Santa Maria.</h2>
+                <div class="hero-acoes">
+                    <a href="https://wa.me/5555999346465" class="btn btn-primario">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Falar pelo WhatsApp
+                    </a>
+                    <a href="#sobre" class="btn btn-contorno">Conheça nossa história</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>+28</strong>
+                        <span>Anos de tradição</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>1997</strong>
+                        <span>Ano de fundação</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Santa Maria</strong>
+                        <span>Entrega local</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+        <div class="container">
+            <div class="sobre-grid">
+                <div class="sobre-imagem-wrap fade-up">
+                    <div class="sobre-imagem-card">
+                        <img src="1780965564911_logo_floricultura_fischer-removebg-preview.png" alt="Floricultura Fischer — tradição desde 1997 em Santa Maria/RS">
+                    </div>
+                    <div class="sobre-badge">
+                        <strong>1997</strong>
+                        <span>Fundação</span>
+                    </div>
+                </div>
+                <div class="sobre-conteudo fade-up">
+                    <span class="tag">Nossa história</span>
+                    <h2 class="titulo">Tradição familiar há quase três décadas</h2>
+                    <div class="divisor"></div>
+                    <p class="subtitulo">
+                        A Floricultura Fischer nasceu do sonho de Fischer e Lucimar em 1997 e foi administrada com amor pelo casal ao longo de quase três décadas. Hoje, esse legado é continuado com o mesmo carinho pelo filho Hardi e sua esposa Marina.
+                    </p>
+                    <div class="sobre-valores">
+                        <div class="valor-card">
+                            <h3>Tradição e confiança</h3>
+                            <p>Quase 30 anos servindo Santa Maria com qualidade e respeito.</p>
+                        </div>
+                        <div class="valor-card">
+                            <h3>Qualidade e frescor</h3>
+                            <p>Seleção rigorosa de flores e plantas para garantir o melhor produto.</p>
+                        </div>
+                        <div class="valor-card">
+                            <h3>Atendimento humanizado</h3>
+                            <p>O calor humano e a proximidade em cada atendimento, presencial ou online.</p>
+                        </div>
+                        <div class="valor-card">
+                            <h3>Entrega pontual</h3>
+                            <p>Respeitamos seu tempo e tornamos cada data comemorativa inesquecível.</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5555999346465" class="btn btn-primario">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Entre em contato
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos">
+        <div class="container">
+            <div class="produtos-cabecalho fade-up">
+                <span class="tag">Nossos produtos</span>
+                <h2 class="titulo">Tudo para tornar cada momento especial</h2>
+                <div class="divisor"></div>
+                <p class="subtitulo">De arranjos personalizados a plantas ornamentais — encontre tudo o que você precisa para decorar, presentear e celebrar.</p>
+            </div>
+            <div class="produtos-grid">
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">local_florist</span></div>
+                    <h3>Arranjos e buquês</h3>
+                    <p>Arranjos e buquês personalizados para qualquer ocasião, criados com carinho e flores frescas selecionadas.</p>
+                </div>
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">spa</span></div>
+                    <h3>Flores de corte</h3>
+                    <p>Grande variedade de flores de corte frescas e coloridas para compor ambientes ou presentear.</p>
+                </div>
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">yard</span></div>
+                    <h3>Plantas ornamentais</h3>
+                    <p>Plantas em vasos, folhagens e mudas para salas, varandas, home offices e ambientes comerciais.</p>
+                </div>
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">redeem</span></div>
+                    <h3>Cestas personalizadas</h3>
+                    <p>Cestas decorativas e presenteáveis, montadas com produtos especiais para cada ocasião.</p>
+                </div>
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">potted_plant</span></div>
+                    <h3>Vasos e cachepôs</h3>
+                    <p>Vasos, cachepôs e pedras de jardim para realçar a beleza e decoração de qualquer espaço.</p>
+                </div>
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">compost</span></div>
+                    <h3>Substratos e fertilizantes</h3>
+                    <p>Tudo que você precisa para cuidar bem das suas plantas: substratos, fertilizantes e produtos de jardinagem.</p>
+                </div>
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">mode_heat</span></div>
+                    <h3>Coroas e cestas fúnebres</h3>
+                    <p>Arranjos fúnebres elaborados com respeito e sensibilidade para homenagear quem partiu.</p>
+                </div>
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">grass</span></div>
+                    <h3>Grama e mudas de flores</h3>
+                    <p>Grama e mudas de flores para jardins, áreas externas e projetos paisagísticos.</p>
+                </div>
+                <div class="produto-card fade-up">
+                    <div class="produto-icone"><span class="material-symbols-outlined">eco</span></div>
+                    <h3>Flores plantadas</h3>
+                    <p>Flores em vasos prontos para presentear ou decorar, com beleza duradoura e fácil manutenção.</p>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:44px;" class="fade-up">
+                <a href="vitrine.html" class="btn btn-primario" style="display:inline-flex;">
+                    <span class="material-symbols-outlined" style="font-size:18px;">storefront</span>
+                    Ver vitrine completa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos">
+        <div class="container">
+            <div class="dep-cabecalho fade-up">
+                <span class="tag">Depoimentos</span>
+                <h2 class="titulo">O que nossos clientes dizem</h2>
+                <div class="divisor"></div>
+            </div>
+            <div class="dep-carousel-outer fade-up">
+                <button class="dep-arrow dep-arrow-prev" id="depPrev" aria-label="Depoimento anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="dep-arrow dep-arrow-next" id="depNext" aria-label="Próximo depoimento">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                <div class="dep-carousel" id="depCarousel">
+                    <div class="dep-track" id="depTrack">
+
+                        <div class="dep-text-card">
+                            <div class="dep-header">
+                                <div class="dep-avatar">P</div>
+                                <div class="dep-info">
+                                    <strong>Pauline Ehrhardt</strong>
+                                    <div class="dep-estrelas">★★★★★</div>
+                                </div>
+                            </div>
+                            <p>Adoro o atendimento, sempre muito atenciosos, eles atendem quando estamos distantes e também tem sistema de entrega. Super recomendo, principalmente para quem precisa de um atendimento personalizado. Toppppppp</p>
+                            <span class="dep-fonte">Google</span>
+                        </div>
+
+                        <div class="dep-text-card">
+                            <div class="dep-header">
+                                <div class="dep-avatar">A</div>
+                                <div class="dep-info">
+                                    <strong>Arthur Silva</strong>
+                                    <div class="dep-estrelas">★★★★★</div>
+                                </div>
+                            </div>
+                            <p>Ótimo atendimento! A moça que me atendeu me orientou muito bem sobre os cuidados que devo ter com minhas plantas e sanou minhas dúvidas quanto à adubação. O atendimento é feito por pessoas que entendem do assunto e que te orientarão da melhor forma.</p>
+                            <span class="dep-fonte">Google</span>
+                        </div>
+
+                        <div class="dep-text-card">
+                            <div class="dep-header">
+                                <div class="dep-avatar">S</div>
+                                <div class="dep-info">
+                                    <strong>Sharyel Thendara</strong>
+                                    <div class="dep-estrelas">★★★★★</div>
+                                </div>
+                            </div>
+                            <p>A floricultura é linda, tem muitas opções de presentes, o preço é bom e o atendimento é excelente.</p>
+                            <span class="dep-fonte">Google</span>
+                        </div>
+
+                        <div class="dep-text-card">
+                            <div class="dep-header">
+                                <div class="dep-avatar">F</div>
+                                <div class="dep-info">
+                                    <strong>Fernanda Brum</strong>
+                                    <div class="dep-estrelas">★★★★★</div>
+                                </div>
+                            </div>
+                            <p>Ótimo atendimento, valores acessíveis, grande variedade de flores!</p>
+                            <span class="dep-fonte">Google</span>
+                        </div>
+
+                        <div class="dep-text-card">
+                            <div class="dep-header">
+                                <div class="dep-avatar">P</div>
+                                <div class="dep-info">
+                                    <strong>Pamela Schirmann</strong>
+                                    <div class="dep-estrelas">★★★★★</div>
+                                </div>
+                            </div>
+                            <p>Ótimo atendimento, conhecimento das plantas e variedades de produtos.</p>
+                            <span class="dep-fonte">Google</span>
+                        </div>
+
+                        <div class="dep-text-card">
+                            <div class="dep-header">
+                                <div class="dep-avatar">A</div>
+                                <div class="dep-info">
+                                    <strong>Adair Oliveira</strong>
+                                    <div class="dep-estrelas">★★★★★</div>
+                                </div>
+                            </div>
+                            <p>Floricultura Fischer pra mim é qualidade, simpatia, excelentes produtos e ótimo preço. Eu recomendo sempre!</p>
+                            <span class="dep-fonte">Google</span>
+                        </div>
+
+                        <div class="dep-text-card">
+                            <div class="dep-header">
+                                <div class="dep-avatar">J</div>
+                                <div class="dep-info">
+                                    <strong>Julio Borba</strong>
+                                    <div class="dep-estrelas">★★★★★</div>
+                                </div>
+                            </div>
+                            <p>Muito bom atendimento e muita variedade de flores.</p>
+                            <span class="dep-fonte">Google</span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="dep-dots" id="depDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA VITRINE -->
+    <section style="padding:64px 0;background:var(--bege-escuro);">
+        <div class="container" style="text-align:center;">
+            <span class="tag">Compre online</span>
+            <h2 class="titulo" style="margin:0 auto 12px;">Explore nossa vitrine virtual</h2>
+            <p class="subtitulo" style="margin:0 auto 30px;">Navegue pelos nossos produtos, veja fotos e entre em contato para encomendar o arranjo perfeito.</p>
+            <a href="vitrine.html" class="btn btn-primario" style="display:inline-flex;font-size:1rem;padding:15px 36px;">
+                <span class="material-symbols-outlined" style="font-size:20px;">storefront</span>
+                Acessar a vitrine
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+        <div class="container">
+            <div class="contato-cabecalho fade-up">
+                <span class="tag">Contato</span>
+                <h2 class="titulo">Fale conosco ou nos visite</h2>
+                <div class="divisor"></div>
+            </div>
+            <div class="contato-grid">
+                <div class="contato-info fade-up">
+                    <h3>Informações de contato</h3>
+                    <div class="contato-itens">
+                        <div class="contato-item">
+                            <div class="contato-icone"><span class="material-symbols-outlined">location_on</span></div>
+                            <div class="contato-texto">
+                                <strong>Endereço</strong>
+                                <span>Rua 17 de maio, 100 — Camobi<br>Santa Maria/RS — CEP 97105-070</span>
+                            </div>
+                        </div>
+                        <div class="contato-item">
+                            <div class="contato-icone"><span class="material-symbols-outlined">phone</span></div>
+                            <div class="contato-texto">
+                                <strong>Telefone / WhatsApp</strong>
+                                <a href="https://wa.me/5555999346465">(55) 99934-6465</a>
+                            </div>
+                        </div>
+                        <div class="contato-item">
+                            <div class="contato-icone"><span class="material-symbols-outlined">mail</span></div>
+                            <div class="contato-texto">
+                                <strong>E-mail</strong>
+                                <a href="mailto:floriculturafischer@gmail.com">floriculturafischer@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contato-item">
+                            <div class="contato-icone"><span class="material-symbols-outlined">schedule</span></div>
+                            <div class="contato-texto">
+                                <strong>Horário de funcionamento</strong>
+                                <span>Segunda a sexta: 8h às 12h e 14h às 18h<br>Sábado: 8h às 12h</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="redes-sociais">
+                        <a href="https://www.instagram.com/floriculturafischer/" class="rede-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Floricultura Fischer">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/floriculturafischer/?locale=pt_BR" class="rede-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Floricultura Fischer">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://wa.me/5555999346465" class="rede-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Floricultura Fischer">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="mapa-container fade-up">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3465.601787011478!2d-53.7222523!3d-29.702322799999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9503b5ec58a9c0cf%3A0x95842bed751c5f3a!2sFloricultura%20Fischer!5e0!3m2!1spt-BR!2sbr!4v1781202838252!5m2!1spt-BR!2sbr"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Mapa de localização — Floricultura Fischer, Rua 17 de maio 100, Camobi, Santa Maria/RS">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="rodape-grid">
+                <div class="rodape-marca">
+                    <img src="1780965564911_logo_floricultura_fischer-removebg-preview.png" alt="Logo Floricultura Fischer">
+                    <p>Desde 1997 conectando pessoas através da beleza das flores em Santa Maria e região. Tradição, qualidade e carinho em cada arranjo.</p>
+                    <p>CNPJ: 66.983.150/0001-70</p>
+                    <div class="rodape-social">
+                        <a href="https://www.instagram.com/floriculturafischer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/floriculturafischer/?locale=pt_BR" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://wa.me/5555999346465" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="rodape-col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre nós</a></li>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="vitrine.html">Vitrine</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="rodape-col">
+                    <h4>Contato</h4>
+                    <p>
+                        Rua 17 de maio, 100<br>
+                        Camobi — Santa Maria/RS<br>
+                        CEP 97105-070<br><br>
+                        <a href="https://wa.me/5555999346465">(55) 99934-6465</a><br>
+                        <a href="mailto:floriculturafischer@gmail.com">floriculturafischer@gmail.com</a><br><br>
+                        Seg–Sex: 8h às 12h | 14h às 18h<br>
+                        Sábado: 8h às 12h
+                    </p>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <p>© 2026 Floricultura Fischer. Todos os direitos reservados.</p>
+                <p>CNPJ: 66.983.150/0001-70 · Santa Maria/RS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp flutuante -->
+    <a href="https://wa.me/5555999346465" class="wpp-float" aria-label="Fale conosco pelo WhatsApp" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Rodapé MonteSite - Atualização Automática -->
+    <div id="root"></div>
+    <div id="montesite-footer-badge"></div>
+    <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+    <script>
+        // Menu mobile
+        const toggleMenu = document.getElementById('toggleMenu');
+        const navPrincipal = document.getElementById('navPrincipal');
+
+        toggleMenu.addEventListener('click', function() {
+            const aberto = navPrincipal.classList.toggle('aberto');
+            this.setAttribute('aria-expanded', aberto);
+        });
+
+        document.querySelectorAll('#navPrincipal a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navPrincipal.classList.remove('aberto');
+                toggleMenu.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Animações de scroll
+        const observador = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visivel');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(function(el) {
+            observador.observe(el);
+        });
+
+        // Sombra dinâmica do header
+        var header = document.getElementById('header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 40) {
+                header.style.boxShadow = '0 4px 28px rgba(43,94,46,.14)';
+            } else {
+                header.style.boxShadow = '0 2px 18px rgba(43,94,46,.08)';
+            }
+        });
+
+        // Carrossel de depoimentos
+        (function() {
+            var track = document.getElementById('depTrack');
+            var dotsEl = document.getElementById('depDots');
+            var prevBtn = document.getElementById('depPrev');
+            var nextBtn = document.getElementById('depNext');
+            if (!track || !dotsEl) return;
+
+            var TOTAL = track.querySelectorAll('.dep-text-card').length;
+            var current = 0;
+            var timer;
+
+            function getVisible() {
+                return window.innerWidth <= 480 ? 1 : window.innerWidth <= 768 ? 2 : 3;
+            }
+
+            function slide(index) {
+                var visible = getVisible();
+                var max = TOTAL - visible;
+                current = Math.max(0, Math.min(index, max));
+                var cardEl = track.children[0];
+                var cardW = cardEl.getBoundingClientRect().width;
+                track.style.transform = 'translateX(-' + (current * (cardW + 20)) + 'px)';
+                Array.from(dotsEl.children).forEach(function(d, i) {
+                    d.classList.toggle('ativo', i === current);
+                });
+            }
+
+            function next() {
+                var max = TOTAL - getVisible();
+                slide(current >= max ? 0 : current + 1);
+            }
+
+            function prev() {
+                var max = TOTAL - getVisible();
+                slide(current <= 0 ? max : current - 1);
+            }
+
+            function buildDots() {
+                dotsEl.innerHTML = '';
+                var max = TOTAL - getVisible();
+                for (var i = 0; i <= max; i++) {
+                    (function(idx) {
+                        var btn = document.createElement('button');
+                        btn.className = 'dep-dot' + (idx === 0 ? ' ativo' : '');
+                        btn.setAttribute('aria-label', 'Depoimento ' + (idx + 1));
+                        btn.addEventListener('click', function() { slide(idx); resetTimer(); });
+                        dotsEl.appendChild(btn);
+                    })(i);
+                }
+            }
+
+            function startTimer() { timer = setInterval(next, 4500); }
+            function resetTimer() { clearInterval(timer); startTimer(); }
+
+            buildDots();
+            slide(0);
+            startTimer();
+
+            if (nextBtn) nextBtn.addEventListener('click', function() { next(); resetTimer(); });
+            if (prevBtn) prevBtn.addEventListener('click', function() { prev(); resetTimer(); });
+
+            var carousel = document.getElementById('depCarousel');
+            carousel.addEventListener('mouseenter', function() { clearInterval(timer); });
+            carousel.addEventListener('mouseleave', startTimer);
+
+            window.addEventListener('resize', function() { buildDots(); current = 0; slide(0); });
+        })();
+    </script>
+</body>
+</html>
