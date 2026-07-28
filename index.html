@@ -70,6 +70,7 @@
         }
         .titulo { font-size:clamp(1.7rem,3.5vw,2.6rem); color:var(--verde); margin-bottom:14px; }
         .subtitulo { font-size:1.05rem; color:var(--texto-medio); max-width:540px; line-height:1.75; }
+        .subtitulo + .subtitulo { margin-top:14px; }
         .divisor { width:52px; height:3px; background:linear-gradient(to right,var(--verde),var(--verde-medio)); border-radius:2px; margin:14px 0 22px; }
 
         /* Botões */
@@ -167,6 +168,7 @@
         .sobre-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
 
         .sobre-imagem-wrap { position:relative; }
+        .sobre-imagem-visual { position:relative; }
         .sobre-imagem-card {
             border-radius:22px; overflow:hidden; box-shadow:var(--sombra-lg);
             background:url('https://images.unsplash.com/photo-1718568698631-c8e53cc1b18b?w=900&auto=format&fit=crop&q=80') center/cover no-repeat;
@@ -182,7 +184,7 @@
         .sobre-imagem-card img { max-height:240px; object-fit:contain; filter:drop-shadow(0 8px 22px rgba(0,0,0,.35)); position:relative; z-index:1; }
 
         .sobre-badge {
-            position:absolute; bottom:-22px; right:-22px;
+            position:absolute; bottom:-22px; right:-22px; z-index:2;
             background:var(--verde); color:var(--branco);
             padding:18px 24px; border-radius:16px; box-shadow:var(--sombra);
             text-align:center;
@@ -458,11 +460,15 @@
                     Desde 1997 em Santa Maria/RS
                 </div>
                 <h1>Floricultura Fischer</h1>
-                <h2>Conectamos pessoas e eternizamos sentimentos através da beleza das flores. Quase três décadas de tradição, qualidade e carinho em cada arranjo entregue em Santa Maria.</h2>
+                <h2>Conectamos corações e eternizamos sentimentos através da beleza pura das flores. Há quase três décadas, levamos a tradição, a qualidade e o carinho da nossa família para dentro dos seus momentos mais especiais em Santa Maria e região.</h2>
                 <div class="hero-acoes">
                     <a href="https://wa.me/5555999346465" class="btn btn-primario">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                         Falar pelo WhatsApp
+                    </a>
+                    <a href="vitrine.html" class="btn btn-contorno">
+                        <span class="material-symbols-outlined" style="font-size:17px;">storefront</span>
+                        Conhecer nossa Vitrine
                     </a>
                     <a href="#sobre" class="btn btn-contorno">Conheça nossa história</a>
                 </div>
@@ -489,40 +495,51 @@
         <div class="container">
             <div class="sobre-grid">
                 <div class="sobre-imagem-wrap fade-up">
-                    <div class="sobre-imagem-card">
-                        <img src="1780965564911_logo_floricultura_fischer-removebg-preview.png" alt="Floricultura Fischer — tradição desde 1997 em Santa Maria/RS">
+                    <div class="sobre-imagem-visual">
+                        <div class="sobre-imagem-card">
+                            <img src="1780965564911_logo_floricultura_fischer-removebg-preview.png" alt="Floricultura Fischer — tradição desde 1997 em Santa Maria/RS">
+                        </div>
+                        <div class="sobre-badge">
+                            <strong>1997</strong>
+                            <span>Fundação</span>
+                        </div>
                     </div>
-                    <div class="sobre-badge">
-                        <strong>1997</strong>
-                        <span>Fundação</span>
+                    <div class="sobre-valores">
+                        <div class="valor-card">
+                            <h3>Tradição &amp; Confiança</h3>
+                            <p>Quase três décadas fazendo parte da história de Santa Maria. Caminhamos lado a lado com a nossa comunidade, cultivando laços de respeito e a confiança de quem conhece a nossa dedicação.</p>
+                        </div>
+                        <div class="valor-card">
+                            <h3>Qualidade &amp; Frescor</h3>
+                            <p>A beleza em sua forma mais pura. Fazemos uma seleção rigorosa e diária de cada flor e planta, garantindo que o perfume, o vigor e o frescor cheguem perfeitos até você.</p>
+                        </div>
+                        <div class="valor-card">
+                            <h3>Atendimento com o Coração</h3>
+                            <p>Para nós, cada cliente é único. Mantemos viva a essência do calor humano e da proximidade, acolhendo você com o mesmo carinho e atenção, seja em nossa loja física ou no ambiente online.</p>
+                        </div>
+                        <div class="valor-card">
+                            <h3>Entregas que Emocionam</h3>
+                            <p>O carinho não pode esperar. Cuidamos de cada entrega com pontualidade e zelo, garantindo que o seu gesto de afeto chegue no momento exato para transformar qualquer data em uma memória inesquecível.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="sobre-conteudo fade-up">
                     <span class="tag">Nossa história</span>
-                    <h2 class="titulo">Tradição familiar há quase três décadas</h2>
+                    <h2 class="titulo">Um Legado de Amor que Floresce de Geração em Geração</h2>
                     <div class="divisor"></div>
                     <p class="subtitulo">
-                        A Floricultura Fischer nasceu do sonho de Fischer e Lucimar em 1997 e foi administrada com amor pelo casal ao longo de quase três décadas. Hoje, esse legado é continuado com o mesmo carinho pelo filho Hardi e sua esposa Marina.
+                        Há quase três décadas, a nossa história começou a ser plantada. O que nasceu em 1997 como um sonho compartilhado por um casal, logo criou raízes profundas, alimentadas pelo amor, pelo respeito à natureza e pela dedicação diária. Ao longo desses anos, não cultivamos apenas flores; cultivamos sorrisos, abraços, recomeços e memórias inesquecíveis na vida de cada cliente.
                     </p>
-                    <div class="sobre-valores">
-                        <div class="valor-card">
-                            <h3>Tradição e confiança</h3>
-                            <p>Quase 30 anos servindo Santa Maria com qualidade e respeito.</p>
-                        </div>
-                        <div class="valor-card">
-                            <h3>Qualidade e frescor</h3>
-                            <p>Seleção rigorosa de flores e plantas para garantir o melhor produto.</p>
-                        </div>
-                        <div class="valor-card">
-                            <h3>Atendimento humanizado</h3>
-                            <p>O calor humano e a proximidade em cada atendimento, presencial ou online.</p>
-                        </div>
-                        <div class="valor-card">
-                            <h3>Entrega pontual</h3>
-                            <p>Respeitamos seu tempo e tornamos cada data comemorativa inesquecível.</p>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/5555999346465" class="btn btn-primario">
+                    <p class="subtitulo">
+                        Hoje, esse legado tão bonito e cheio de vida ganha novos capítulos. O carinho e a essência que deram início a tudo continuam vibrantes, agora sob o cuidado e o olhar atento da nova geração da nossa família.
+                    </p>
+                    <p class="subtitulo">
+                        Mudar as estações faz parte da natureza, mas o nosso compromisso em florescer os seus dias permanece o mesmo.
+                    </p>
+                    <p class="subtitulo">
+                        Continuamos aqui, regando os mesmos valores de ontem para colher as histórias e as conexões humanas de amanhã. Seja bem-vindo à nossa tradição familiar.
+                    </p>
+                    <a href="https://wa.me/5555999346465" class="btn btn-primario" style="margin-top:12px;">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                         Entre em contato
                     </a>
@@ -536,55 +553,55 @@
         <div class="container">
             <div class="produtos-cabecalho fade-up">
                 <span class="tag">Nossos produtos</span>
-                <h2 class="titulo">Tudo para tornar cada momento especial</h2>
+                <h2 class="titulo">Tudo para florescer os seus melhores momentos</h2>
                 <div class="divisor"></div>
-                <p class="subtitulo">De arranjos personalizados a plantas ornamentais — encontre tudo o que você precisa para decorar, presentear e celebrar.</p>
+                <p class="subtitulo">De arranjos desenhados à mão a plantas cheias de vida — encontre o toque de natureza que você precisa para decorar o seu lar, presentear com significado e celebrar as histórias que realmente importam.</p>
             </div>
             <div class="produtos-grid">
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">local_florist</span></div>
-                    <h3>Arranjos e buquês</h3>
-                    <p>Arranjos e buquês personalizados para qualquer ocasião, criados com carinho e flores frescas selecionadas.</p>
+                    <h3>Arranjos &amp; Buquês Exclusivos</h3>
+                    <p>Criados à mão com flores frescas e selecionadas, nossos arranjos e buquês personalizados transformam qualquer ocasião em um momento inesquecível de afeto e carinho.</p>
                 </div>
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">spa</span></div>
-                    <h3>Flores de corte</h3>
-                    <p>Grande variedade de flores de corte frescas e coloridas para compor ambientes ou presentear.</p>
+                    <h3>Flores de Corte &amp; Hastes Frescas</h3>
+                    <p>Uma seleção viva de flores frescas e coloridas, perfeitas para você dar asas à criatividade, compor seus próprios ambientes ou espalhar beleza por onde passar.</p>
                 </div>
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">yard</span></div>
-                    <h3>Plantas ornamentais</h3>
-                    <p>Plantas em vasos, folhagens e mudas para salas, varandas, home offices e ambientes comerciais.</p>
+                    <h3>Plantas Ornamentais &amp; Folhagens</h3>
+                    <p>Traga a vida e o frescor da natureza para perto de você. Vasos, folhagens e mudas ideais para transformar salas, varandas, home offices e ambientes comerciais em refúgios acolhedores.</p>
                 </div>
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">redeem</span></div>
-                    <h3>Cestas personalizadas</h3>
-                    <p>Cestas decorativas e presenteáveis, montadas com produtos especiais para cada ocasião.</p>
+                    <h3>Cestas Presenteáveis &amp; Especiais</h3>
+                    <p>Muito mais que um presente, um gesto de carinho. Cestas decorativas montadas com produtos especiais e selecionados para emocionar quem você ama em qualquer celebração.</p>
                 </div>
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">potted_plant</span></div>
-                    <h3>Vasos e cachepôs</h3>
-                    <p>Vasos, cachepôs e pedras de jardim para realçar a beleza e decoração de qualquer espaço.</p>
+                    <h3>Vasos, Cachepôs &amp; Decoração</h3>
+                    <p>Elementos essenciais para abraçar suas plantas e realçar a beleza de cada espaço, trazendo sofisticação, harmonia e design para o seu jardim ou ambiente interno.</p>
                 </div>
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">compost</span></div>
-                    <h3>Substratos e fertilizantes</h3>
-                    <p>Tudo que você precisa para cuidar bem das suas plantas: substratos, fertilizantes e produtos de jardinagem.</p>
+                    <h3>Nutrição &amp; Cuidado com a Terra</h3>
+                    <p>O segredo para plantas sempre fortes e saudáveis. Oferecemos substratos, fertilizantes e produtos de jardinagem com a qualidade que o seu cultivo merece.</p>
                 </div>
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">mode_heat</span></div>
-                    <h3>Coroas e cestas fúnebres</h3>
-                    <p>Arranjos fúnebres elaborados com respeito e sensibilidade para homenagear quem partiu.</p>
+                    <h3>Homenagens &amp; Condolências</h3>
+                    <p>Arranjos fúnebres e coroas elaborados com o mais profundo respeito, delicadeza e sensibilidade, para traduzir em flores o carinho e a saudade de quem partiu.</p>
                 </div>
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">grass</span></div>
-                    <h3>Grama e mudas de flores</h3>
-                    <p>Grama e mudas de flores para jardins, áreas externas e projetos paisagísticos.</p>
+                    <h3>Paisagismo &amp; Mudas para Jardim</h3>
+                    <p>Para quem ama ver a vida brotar. Oferecemos leivas de grama e mudas de flores selecionadas com carinho, prontas para dar cor, movimento e harmonia ao seu jardim ou área externa. O ponto de partida para desenhar o seu próprio refúgio verde.</p>
                 </div>
                 <div class="produto-card fade-up">
                     <div class="produto-icone"><span class="material-symbols-outlined">eco</span></div>
-                    <h3>Flores plantadas</h3>
-                    <p>Flores em vasos prontos para presentear ou decorar, com beleza duradoura e fácil manutenção.</p>
+                    <h3>Flores Plantadas (Beleza Duradoura)</h3>
+                    <p>O encanto que cria raízes e permanece. Nossas flores em vasos são perfeitas para presentear com significado ou decorar a casa com uma beleza duradoura e cheia de vida, unindo a delicadeza da natureza à simplicidade do cuidado diário.</p>
                 </div>
             </div>
             <div style="text-align:center;margin-top:44px;" class="fade-up">
